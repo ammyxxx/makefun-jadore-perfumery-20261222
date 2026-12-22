@@ -1,3 +1,10 @@
+"""Kitchen Perfumery entry: an original inspired-by J'adore recipe.
+
+Writes the final recipe text verbatim to ``entry.txt`` under
+``$OUTPUT_DIR`` (default ``/output``). The recipe is a single fixed
+string: no inputs, no randomness, so every run emits identical bytes.
+"""
+
 import os
 from pathlib import Path
 
@@ -5,9 +12,10 @@ ENTRY = "Gilded Pear Nectar — original inspired-by J'adore blend (not the prop
 
 
 def main():
-    out = Path(os.environ.get("OUTPUT_DIR", "/output"))
-    out.mkdir(parents=True, exist_ok=True)
-    (out / "entry.txt").write_text(ENTRY, encoding="utf-8")
+    # OUTPUT_DIR lets local runs redirect output; judging uses /output.
+    output_dir = Path(os.environ.get("OUTPUT_DIR", "/output"))
+    output_dir.mkdir(parents=True, exist_ok=True)
+    (output_dir / "entry.txt").write_text(ENTRY, encoding="utf-8")
 
 
 if __name__ == "__main__":
